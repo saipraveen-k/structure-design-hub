@@ -1,75 +1,44 @@
-# Welcome to your Lovable project
+# DrugRAG — AI-Powered Drug Repurposing
 
 ![Demo](docs/demo.gif)
 
-## Project info
+The web interface for **DrugRAG**, an agentic retrieval-augmented generation (RAG) system that finds new uses for existing drugs. A researcher types a question such as *"Find repurposing candidates for Alzheimer's"*, and the system breaks it into tasks, runs specialised agents in parallel and returns candidates ranked by confidence.
 
-**URL**: https://lovable.dev/projects/eff3bca1-3492-4001-b603-7b0afe4f3e65
+## How it works
 
-## How can I edit this code?
-
-There are several ways of editing your application.
-
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/eff3bca1-3492-4001-b603-7b0afe4f3e65) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+```mermaid
+flowchart LR
+    q([Research query]) --> o["Master Orchestrator<br/>LLM planner"]
+    d([Uploaded documents]) --> o
+    o --> t1["Literature agent"]
+    o --> t2["Clinical-trial agent"]
+    o --> t3["Mechanism agent"]
+    t1 & t2 & t3 --> r["Aggregation and ranking<br/>by confidence"]
+    r --> ui["Results dashboard"]
 ```
 
-**Edit a file directly in GitHub**
+| Stage | What it does |
+|---|---|
+| **Task decomposition** | Splits a research question into smaller tasks that can run in parallel |
+| **Smart execution** | Runs tasks in parallel with automatic retries |
+| **Document enrichment** | Adds the user's own uploaded documents as context |
+| **RAG architecture** | Adaptive, agentic and hybrid retrieval-augmented generation |
+| **Result ranking** | Combines agent outputs and ranks candidates by confidence and evidence |
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+Example repurposing paths shown in the UI include *Type 2 diabetes → Alzheimer's* and *Malaria → autoimmune disease* (hydroxychloroquine).
 
-**Use GitHub Codespaces**
+## What's in this repo
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+This repository holds the frontend: the landing page, the architecture and features overview, the query box with suggested searches, document upload and a results dashboard preview.
 
-## What technologies are used for this project?
+## Tech stack
 
-This project is built with:
+React 18 · TypeScript · Vite · Tailwind CSS · shadcn/ui · Recharts
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+## Getting started
 
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/eff3bca1-3492-4001-b603-7b0afe4f3e65) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+```bash
+npm install
+npm run dev          # http://localhost:8080
+npm run build        # production build
+```
